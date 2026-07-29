@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ipar 5.0 Vállalati Tükör — culTUNEration Movement</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#f7f7f9;color:#1a1a2e;min-height:100vh}
+.hero{background:linear-gradient(135deg,#1a1a2e 0%,#2d2d4e 100%);color:white;padding:2.5rem 1.5rem 2rem;text-align:center}
+.hero h1{font-size:clamp(22px,4vw,32px);font-weight:600;margin-bottom:8px}
+.hero p{font-size:15px;color:#b0b8d8;margin-bottom:4px}
+.hero .badge{display:inline-block;background:#e94560;color:white;font-size:12px;font-weight:600;padding:4px 14px;border-radius:20px;margin-top:10px;letter-spacing:0.5px}
+.wrap{max-width:700px;margin:0 auto;padding:1.5rem 1rem 3rem}
+.instrukció{background:white;border:1px solid #e8e8ef;border-radius:14px;padding:1.25rem 1.5rem;margin:1.25rem 0;font-size:14px;color:#444;line-height:1.7;box-shadow:0 1px 4px rgba(0,0,0,0.06)}
+.instrukció strong{color:#1a1a2e}
+.mezok{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:1.5rem}
+@media(max-width:500px){.mezok{grid-template-columns:1fr}}
+.mezo label{font-size:12px;color:#666;margin-bottom:5px;display:block;font-weight:500}
+.mezo input{width:100%;padding:9px 12px;border:1px solid #ddd;border-radius:10px;font-size:14px;background:white;color:#1a1a2e;outline:none;transition:border 0.15s}
+.mezo input:focus{border-color:#e94560}
+.dim{margin-bottom:2rem}
+.dim-cim{font-size:16px;font-weight:600;margin-bottom:1rem;padding:10px 14px;border-radius:10px;color:white}
+.kerdes{margin-bottom:10px;background:white;border:1px solid #e8e8ef;border-radius:12px;padding:1rem 1.25rem;box-shadow:0 1px 3px rgba(0,0,0,0.04)}
+.kerdes-szoveg{font-size:14px;margin-bottom:10px;line-height:1.55;color:#1a1a2e}
+.skala{display:flex;gap:5px}
+.skala label{display:flex;flex-direction:column;align-items:center;gap:3px;cursor:pointer;flex:1}
+.skala label input{display:none}
+.btn-skala{width:100%;padding:7px 0;border-radius:8px;border:1.5px solid #e0e0e0;background:#f9f9f9;font-size:15px;font-weight:600;color:#999;cursor:pointer;text-align:center;transition:all 0.12s}
+.skala-cimke{font-size:10px;color:#bbb;text-align:center}
+.skala label.sel-1 .btn-skala{background:#fde8ec;border-color:#f43f5e;color:#9f1239}
+.skala label.sel-2 .btn-skala{background:#fce4c8;border-color:#f97316;color:#7c2d12}
+.skala label.sel-3 .btn-skala{background:#fef9c3;border-color:#eab308;color:#713f12}
+.skala label.sel-4 .btn-skala{background:#dcfce7;border-color:#22c55e;color:#14532d}
+.skala label.sel-5 .btn-skala{background:#bbf7d0;border-color:#16a34a;color:#14532d}
+.dim-ossz{text-align:right;font-size:13px;color:#888;margin-top:8px;padding-right:4px}
+.dim-ossz span{font-weight:600;color:#1a1a2e}
+.btn-submit{width:100%;padding:15px;background:#1a1a2e;color:white;border:none;border-radius:12px;font-size:16px;font-weight:600;cursor:pointer;margin-top:1.5rem;letter-spacing:0.3px;transition:background 0.15s}
+.btn-submit:hover{background:#2d2d4e}
+.eredmeny-keret{display:none;background:white;border:1px solid #e8e8ef;border-radius:14px;padding:1.75rem;margin-top:1.5rem;box-shadow:0 2px 12px rgba(0,0,0,0.07)}
+.eredmeny-keret h2{font-size:18px;font-weight:600;margin-bottom:4px;color:#1a1a2e}
+.atlag-nagy{font-size:44px;font-weight:700;margin:8px 0 4px;color:#1a1a2e}
+.szint-badge{display:inline-block;padding:5px 16px;border-radius:20px;font-size:13px;font-weight:600;margin-bottom:12px}
+.szint-leiras{font-size:14px;color:#555;line-height:1.65;margin-bottom:1.25rem;padding:12px 14px;background:#f7f7f9;border-radius:10px}
+.dim-chart{margin:1rem 0 1.25rem}
+.dim-chart h3{font-size:14px;font-weight:600;color:#888;margin-bottom:10px;text-transform:uppercase;letter-spacing:0.5px}
+.dim-sor{display:flex;align-items:center;gap:10px;margin-bottom:9px}
+.dim-nev{font-size:13px;min-width:165px;color:#555}
+.dim-bar-wrap{flex:1;background:#f0f0f5;border-radius:5px;height:12px;overflow:hidden}
+.dim-bar{height:100%;border-radius:5px;transition:width 0.6s ease}
+.dim-ertek{font-size:13px;font-weight:600;min-width:28px;text-align:right;color:#1a1a2e}
+.btn-send{width:100%;padding:14px;background:#e94560;color:white;border:none;border-radius:12px;font-size:15px;font-weight:600;cursor:pointer;margin-top:4px;transition:background 0.15s}
+.btn-send:hover{background:#c73652}
+.figyelem{font-size:12px;color:#999;text-align:center;margin-top:8px;line-height:1.5}
+.elvalaszto{height:1px;background:#f0f0f5;margin:1.25rem 0}
+.footer{text-align:center;font-size:12px;color:#aaa;margin-top:2rem;padding-top:1.5rem;border-top:1px solid #eee}
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <h1>Ipar 5.0 Vállalati Tükör</h1>
+  <p>Digitális és szervezeti érettségi önértékelő</p>
+  <p style="color:#8898c8;font-size:13px">Awakening modul — Ipar 5.0 Vezetői Transzformációs Masterclass</p>
+  <span class="badge">culTUNEration Movement × GYMS KIK</span>
+</div>
+
+<div class="wrap">
+  <div class="instrukció">
+    Jelöld be minden kérdésnél az 1–5 skálán, mennyire jellemző a cégédre az adott állítás.<br>
+    <strong>1 = egyáltalán nem jellemző &nbsp;·&nbsp; 3 = részben jellemző &nbsp;·&nbsp; 5 = teljes mértékben jellemző</strong><br><br>
+    Mindenki töltse ki <strong>egyénileg</strong> — a különbségek legalább annyit mondanak, mint az átlag. Kitöltési idő: kb. 10–15 perc.
+  </div>
+
+  <div class="mezok">
+    <div class="mezo"><label>Cég neve</label><input id="ceg" type="text" placeholder="pl. Példa Kft."></div>
+    <div class="mezo"><label>Kitöltő neve</label><input id="nev" type="text" placeholder="Teljes név"></div>
+    <div class="mezo"><label>Pozíció / Beosztás</label><input id="pozicio" type="text" placeholder="pl. Ügyvezető"></div>
+  </div>
+
+  <div id="kerdesek"></div>
+
+  <button class="btn-submit" onclick="szamol()">Eredmény megtekintése →</button>
+
+  <div class="eredmeny-keret" id="eredmeny">
+    <h2>A cégetek Ipar-szintje</h2>
+    <div class="atlag-nagy" id="atlag-szam">—</div>
+    <div><span class="szint-badge" id="szint-badge">—</span></div>
+    <p class="szint-leiras" id="szint-leiras"></p>
+    <div class="dim-chart">
+      <h3>Dimenziós profil</h3>
+      <div id="dim-chart"></div>
+    </div>
+    <div class="elvalaszto"></div>
+    <button class="btn-send" onclick="kuldGoogleFormra()">
+      Eredmény elküldése a facilitátornak ↗
+    </button>
+    <p class="figyelem">Megnyílik a Google Form az összes adatoddal előre kitöltve — csak nyomj <strong>Elküldés</strong>-t a következő oldalon.</p>
+  </div>
+
+  <div class="footer">
+    Ipar 5.0 Vezetői Transzformációs Masterclass &nbsp;|&nbsp; culTUNEration Movement &nbsp;|&nbsp; cultuneration.com
+  </div>
+</div>
+
+<script>
+const FORM_URL="https://docs.google.com/forms/d/e/1FAIpQLSeINAhpP57263DHqGkycxvrDIjEyO0LjuFrHOSNl_J6SK1_RA/viewform";
+const ENTRY={
+  ceg:"entry.1644766709",
+  nev:"entry.772203915",
+  pozicio:"entry.1964443772",
+  q:[
+    "entry.1022426357","entry.1741310876","entry.1587675269","entry.1143069095",
+    "entry.1069404498","entry.1878551654","entry.2092447425","entry.212878827",
+    "entry.686118682","entry.1931354437","entry.188040242","entry.1532116874",
+    "entry.1261220752","entry.563556264","entry.2022336470","entry.1697617590",
+    "entry.206308665","entry.891173561","entry.607666489","entry.2093942583"
+  ]
+};
+
+const dimenziak=[
+  {nev:"1. Digitális infrastruktúra",rovid:"Digitális infrastruktúra",szin:"#378ADD",bg:"#1a3a6e",kerdesek:[
+    "A vállalat termelési/szolgáltatási folyamatai milyen mértékben digitalizáltak?",
+    "Az adatok gyűjtése, tárolása és elemzése mennyire automatizált és valós idejű?",
+    "Milyen mértékben alkalmaz a cég AI-alapú vagy robotizált megoldásokat?",
+    "A digitális rendszerek (ERP, CRM, MES stb.) mennyire integráltak egymással?",
+  ]},
+  {nev:"2. Emberi készenlét",rovid:"Emberi készenlét",szin:"#e94560",bg:"#7a1a2e",kerdesek:[
+    "A munkatársak mennyire nyitottak az új technológiák és munkamódszerek befogadására?",
+    "Van-e rendszeres képzési program az Ipar 5.0 kompetenciákra?",
+    "A munkavállalók mennyire érzik, hogy a technológia segíti, nem veszélyezteti őket?",
+    "Mennyire jellemző a pszichológiai biztonság és a nyílt kommunikáció kultúrája?",
+  ]},
+  {nev:"3. Vezetői attitűd",rovid:"Vezetői attitűd",szin:"#1D9E75",bg:"#0d4a35",kerdesek:[
+    "A felső vezetés mennyire elkötelezett az Ipar 5.0 transzformáció iránt?",
+    "Milyen mértékben alkalmaznak strukturált változásmenedzsment folyamatokat?",
+    "A vezetők mennyire kommunikálnak proaktívan és átláthatóan a változásokról?",
+    "Van-e kijelölt 'bajnok', aki az átállást koordinálja?",
+  ]},
+  {nev:"4. Folyamatok rugalmassága",rovid:"Folyamatok rugalmassága",szin:"#BA7517",bg:"#5a3500",kerdesek:[
+    "A vállalat folyamatai mennyire alkalmazkodóképesek hirtelen változásokhoz?",
+    "Rendelkezik-e a cég alternatív ellátási lánc forgatókönyvekkel?",
+    "Mennyire képes a szervezet gyorsan átszervezni kapacitásait válság esetén?",
+    "A kockázatkezelés és üzletmenet-folytonosság tervezése mennyire rendszeres?",
+  ]},
+  {nev:"5. Fenntarthatóság",rovid:"Fenntarthatóság",szin:"#639922",bg:"#2d4a0a",kerdesek:[
+    "A vállalat működése mennyire veszi figyelembe a környezeti és társadalmi hatásokat?",
+    "Az ESG szempontok mennyire épültek be a napi döntéshozatalba?",
+    "A stratégiában mennyire jelenik meg a fenntarthatóság mint üzleti lehetőség?",
+    "Mennyire követi a vállalat az EU 2030-as fenntarthatósági irányelveit?",
+  ]},
+];
+
+const szintek=[
+  {max:2.0,nev:"Ipar 3.0",leiras:"A cég döntően hagyományos, analóg vagy részlegesen digitalizált módon működik. Az átállás alapjai még hiányoznak.",szin:"#fde8ec",txt:"#9f1239"},
+  {max:3.0,nev:"Ipar 3.5",leiras:"Megkezdődött a digitalizáció, de csak felszíni szinten. A szervezeti kultúra és a vezetői szemlélet még nem tartott lépést.",szin:"#fce4c8",txt:"#7c2d12"},
+  {max:3.8,nev:"Ipar 4.0",leiras:"A digitális infrastruktúra fejlett, de az emberközpontúság, fenntarthatóság és reziliencia még nem épültek be szisztematikusan.",szin:"#fef9c3",txt:"#713f12"},
+  {max:4.5,nev:"Ipar 4.5 — az 5.0 kapujában",leiras:"A cég tudatosan dolgozik az Ipar 5.0 értékek integrálásán. A transzformáció strukturált, de még nem teljes.",szin:"#dcfce7",txt:"#14532d"},
+  {max:5.0,nev:"Ipar 5.0 úton",leiras:"Az emberközpontúság, fenntarthatóság és reziliencia szervesen beépültek a működésbe és stratégiába. Régiós mintaadó szint.",szin:"#bbf7d0",txt:"#14532d"},
+];
+
+const valaszok={};
+let dimAtlagok=[];
+
+function render(){
+  let html='';
+  dimenziak.forEach((dim,di)=>{
+    html+=`<div class="dim">
+      <div class="dim-cim" style="background:${dim.bg}">${dim.nev}</div>`;
+    dim.kerdesek.forEach((k,ki)=>{
+      const id=`q${di}_${ki}`;
+      html+=`<div class="kerdes">
+        <div class="kerdes-szoveg">${di+1}.${ki+1} &nbsp;&nbsp;${k}</div>
+        <div class="skala">`;
+      for(let v=1;v<=5;v++){
+        const cimke=v===1?'Nem jellemző':v===3?'Részben':v===5?'Teljesen':'';
+        html+=`<label id="lbl_${id}_${v}" onclick="valaszt('${id}',${v},${di})">
+          <div class="btn-skala">${v}</div>
+          <span class="skala-cimke">${cimke}</span>
+        </label>`;
+      }
+      html+=`</div></div>`;
+    });
+    html+=`<div class="dim-ossz">Dimenzió összpontszám: <span id="ossz_${di}">0</span> / 20</div></div>`;
+  });
+  document.getElementById('kerdesek').innerHTML=html;
+}
+
+function valaszt(id,v,di){
+  valaszok[id]=v;
+  for(let x=1;x<=5;x++){
+    const lbl=document.getElementById(`lbl_${id}_${x}`);
+    if(lbl) lbl.className=x==v?`sel-${v}`:'';
+  }
+  let s=0;
+  dimenziak[di].kerdesek.forEach((_,ki)=>{s+=(valaszok[`q${di}_${ki}`]||0);});
+  document.getElementById(`ossz_${di}`).textContent=s;
+}
+
+function szamol(){
+  const kitoltve=Object.keys(valaszok).length;
+  if(kitoltve<20){
+    alert(`Még ${20-kitoltve} kérdés megválaszolása szükséges a teljes eredményhez.`);
+    return;
+  }
+  let total=0;
+  dimAtlagok=dimenziak.map((dim,di)=>{
+    let s=0;
+    dim.kerdesek.forEach((_,ki)=>{s+=(valaszok[`q${di}_${ki}`]||0);});
+    total+=s;
+    return parseFloat((s/4).toFixed(2));
+  });
+  const atlag=parseFloat((total/20).toFixed(2));
+  const szint=szintek.find(s=>atlag<=s.max)||szintek[4];
+  document.getElementById('atlag-szam').textContent=atlag.toFixed(2)+' / 5,00';
+  const badge=document.getElementById('szint-badge');
+  badge.textContent=szint.nev;
+  badge.style.background=szint.szin;
+  badge.style.color=szint.txt;
+  document.getElementById('szint-leiras').textContent=szint.leiras;
+  let chart='';
+  dimenziak.forEach((dim,i)=>{
+    const pct=Math.round((dimAtlagok[i]/5)*100);
+    chart+=`<div class="dim-sor">
+      <div class="dim-nev">${dim.rovid}</div>
+      <div class="dim-bar-wrap"><div class="dim-bar" style="width:${pct}%;background:${dim.szin}"></div></div>
+      <div class="dim-ertek">${dimAtlagok[i].toFixed(1)}</div>
+    </div>`;
+  });
+  document.getElementById('dim-chart').innerHTML=chart;
+  const er=document.getElementById('eredmeny');
+  er.style.display='block';
+  setTimeout(()=>er.scrollIntoView({behavior:'smooth'}),100);
+}
+
+function kuldGoogleFormra(){
+  const ceg=document.getElementById('ceg').value||'—';
+  const nev=document.getElementById('nev').value||'—';
+  const poz=document.getElementById('pozicio').value||'—';
+  let allValaszok=[];
+  dimenziak.forEach((dim,di)=>{
+    dim.kerdesek.forEach((_,ki)=>{
+      allValaszok.push(valaszok[`q${di}_${ki}`]||0);
+    });
+  });
+  let url=FORM_URL+'?usp=pp_url';
+  url+=`&${ENTRY.ceg}=${encodeURIComponent(ceg)}`;
+  url+=`&${ENTRY.nev}=${encodeURIComponent(nev)}`;
+  url+=`&${ENTRY.pozicio}=${encodeURIComponent(poz)}`;
+  allValaszok.forEach((v,i)=>{url+=`&${ENTRY.q[i]}=${v}`;});
+  window.open(url,'_blank');
+}
+
+render();
+</script>
+</body>
+</html>
